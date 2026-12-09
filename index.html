@@ -1,30 +1,79 @@
-</p>
-  <div class="cards">
-    <article class="card">
-      <span>BOOKS & RESEARCH</span>
-      <h3>آثار ماری کوری</h3>
-      <p>آشنایی با نوشته‌ها و پژوهش‌های علمی او در زمینه پرتوزایی.</p>
+</div>
+      <div class="number">03 / COMPUTER SCIENCE</div>
+      <h3>آدا لاولیس</h3>
+      <p>از پیشگامان اندیشه برنامه‌نویسی رایانه و محاسبات.</p>
+      <span class="tag">پیشگام محاسبات</span>
     </article>
-    <article class="card">
-      <span>SCIENTIFIC LEGACY</span>
-      <h3>میراث علمی زنان</h3>
-      <p>کتاب‌ها و منابعی درباره زندگی و دستاوردهای زنان دانشمند.</p>
+
+    <article class="card" data-name="روزالیند فرانکلین rosalind franklin">
+      <div class="card-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rosalind_Franklin.jpg" alt="Rosalind Franklin">
+      </div>
+      <div class="number">04 / CHEMISTRY</div>
+      <h3>روزالیند فرانکلین</h3>
+      <p>پژوهشگر ساختار مولکولی و تصویربرداری پرتو ایکس از DNA.</p>
+      <span class="tag">پژوهش DNA</span>
+    </article>
+
+  </div>
+</section>
+
+<section class="quote">
+  <small>THE POWER OF KNOWLEDGE</small>
+  <h2>Knowledge has no gender.</h2>
+  <p>دانش، مرز جنسیت نمی‌شناسد.</p>
+</section>
+
+<section class="section" id="books">
+  <div class="section-head">
+    <h2>کتابخانه</h2>
+    <p>BOOKS & SCIENTIFIC LEGACY</p>
+  </div>
+
+  <div class="books">
+    <article class="book">
+      <div class="book-label">MARIE CURIE</div>
+      <h3>رادیواکتیویته</h3>
+      <p>آشنایی با پژوهش‌ها و آثار علمی ماری کوری در زمینه پرتوزایی.</p>
+    </article>
+    <article class="book">
+      <div class="book-label">ADA LOVELACE</div>
+      <h3>یادداشت‌های آدا</h3>
+      <p>یادداشت‌های تاریخی او درباره ماشین تحلیلی چارلز ببیج.</p>
+    </article>
+    <article class="book">
+      <div class="book-label">WOMEN IN SCIENCE</div>
+      <h3>زنان در علم</h3>
+      <p>معرفی کتاب‌ها و منابع معتبر درباره تاریخ زنان دانشمند.</p>
     </article>
   </div>
 </section>
 
 <section class="about" id="about">
-  <h2>درباره INNOVA</h2>
+  <h2>درباره INNOVA.</h2>
   <p>
-    INNOVA فضایی برای شناخت زنان دانشمند،
-    کشف دستاوردهای علمی آن‌ها و الهام گرفتن
-    از مسیر زندگی و تلاششان است.
+    هدف ما تنها معرفی نام‌ها نیست؛
+    می‌خواهیم داستان تلاش‌ها، ایده‌ها و دستاوردهای
+    زنانی را بازگو کنیم که جهان علم را تغییر داده‌اند.
+    هر کشف، داستانی دارد و هر داستان ارزش شنیده شدن.
   </p>
 </section>
+</main>
 
 <footer>
-  INNOVA. | Celebrating Women in Science
+  <span>© 2026 INNOVA</span>
+  <span>WOMEN · SCIENCE · KNOWLEDGE</span>
 </footer>
 
+</div>
+
+<script>
+function filterCards() {
+  const value = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = card.dataset.name.includes(value) ? '' : 'none';
+  });
+}
+</script>
 </body>
 </html>
