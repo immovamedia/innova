@@ -3,250 +3,1084 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INNOVA | Beyond Imagination</title>
+<meta name="theme-color" content="#070d1c">
+<title>INNOVA | Science & Innovation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
 :root {
-  --bg: #071321;
-  --panel: #10243a;
-  --blue: #398bd6;
-  --text: #f0f6ff;
-  --muted: #9aafc5;
+  --bg:#070d1c;
+  --panel:#101a30;
+  --panel2:#14213b;
+  --blue:#2585ff;
+  --cyan:#39c5ff;
+  --text:#edf4ff;
+  --muted:#91a5c5;
+  --line:rgba(95,153,255,.17);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior:smooth;
+}
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Vazirmatn', sans-serif;
-  line-height: 1.8;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',sans-serif;
+  line-height:1.9;
+  overflow-x:hidden;
 }
 
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* NAVBAR */
+
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(7,19,33,.97);
-  border-bottom: 1px solid #1b3853;
-  padding: 18px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(7,13,28,.91);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  color: white;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:4px;
+  color:#fff;
 }
 
-.logo span { color: #398bd6; }
-
-nav {
-  display: flex;
-  gap: 25px;
+.logo span {
+  color:var(--blue);
 }
 
-nav a {
-  text-decoration: none;
-  color: #c9d8e8;
-  font-size: 13px;
-  transition: .3s;
+.nav-links {
+  display:flex;
+  gap:25px;
+  align-items:center;
 }
 
-nav a:hover { color: #62b5ff; }
-
-.lang {
-  background: transparent;
-  border: 1px solid #398bd6;
-  color: white;
-  padding: 7px 15px;
-  cursor: pointer;
-  font-family: inherit;
+.nav-links a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.3s;
 }
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+.lang-btn {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--cyan);
+  padding:7px 15px;
+  border-radius:8px;
+}
+
+/* HERO */
 
 .hero {
-  min-height: 620px;
-  padding: 120px 10%;
-  display: flex;
-  align-items: center;
+  min-height:570px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
   background:
-  linear-gradient(90deg,rgba(7,19,33,.2),#071321 95%),
-  radial-gradient(circle at 15% 50%,#164775 0%,transparent 45%);
+  radial-gradient(ellipse at 75% 45%,rgba(28,111,255,.17),transparent 50%),
+  radial-gradient(ellipse at 15% 80%,rgba(25,190,255,.08),transparent 40%);
 }
 
-.hero-content { max-width: 700px; }
+.hero-content {
+  max-width:750px;
+  padding:95px 0;
+  position:relative;
+  z-index:2;
+}
 
-.tag {
-  color: #62b5ff;
-  letter-spacing: 4px;
-  font-size: 12px;
+.eyebrow {
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:700;
+  margin-bottom:18px;
 }
 
 .hero h1 {
-  font-size: clamp(42px,8vw,82px);
-  line-height: 1.3;
-  margin: 25px 0;
+  font-size:clamp(43px,8vw,82px);
+  line-height:1.2;
+  direction:ltr;
+  text-align:right;
+  font-weight:800;
 }
 
-.hero h1 span { color: #398bd6; }
+.hero h1 span {
+  color:var(--blue);
+  text-shadow:0 0 35px rgba(37,133,255,.4);
+}
 
 .hero p {
-  color: var(--muted);
-  max-width: 550px;
-  margin-bottom: 30px;
+  color:var(--muted);
+  max-width:590px;
+  margin:24px 0 30px;
+  font-size:15px;
 }
 
-.main-btn {
-  display: inline-block;
-  background: #1766a8;
-  color: white;
-  padding: 12px 30px;
-  text-decoration: none;
-  transition: .3s;
+.primary-btn {
+  display:inline-block;
+  background:linear-gradient(120deg,#1765e8,#27b4f5);
+  color:white;
+  padding:12px 27px;
+  border-radius:7px;
+  font-weight:600;
+  box-shadow:0 8px 30px rgba(37,133,255,.2);
+  transition:.3s;
 }
 
-.main-btn:hover { background: #287fc5; }
-
-section { padding: 90px 9%; }
-
-.section-title {
-  font-size: 30px;
-  margin-bottom: 10px;
+.primary-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 35px rgba(37,133,255,.35);
 }
 
-.section-desc {
-  color: #62b5ff;
-  margin-bottom: 40px;
-  font-size: 14px;
+.hero-decoration {
+  position:absolute;
+  right:65%;
+  top:20%;
+  width:300px;
+  height:300px;
+  border:1px solid rgba(37,133,255,.15);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(37,133,255,.025),
+             0 0 0 70px rgba(37,133,255,.02);
 }
 
-.about {
-  background: #0b1c2e;
+/* SECTIONS */
+
+section {
+  padding:90px 0;
+  scroll-margin-top:75px;
 }
 
-.about-text {
-  max-width: 800px;
-  color: #b7c8da;
+.section-head {
+  margin-bottom:40px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 22px;
+.section-head small {
+  color:var(--cyan);
+  letter-spacing:3px;
+  font-size:11px;
+  direction:ltr;
+  display:block;
 }
 
-.card {
-  background: var(--panel);
-  border: 1px solid #28547a;
-  padding: 27px;
-  min-height: 220px;
-  transition: .3s;
+.section-head h2 {
+  font-size:30px;
+  margin-top:8px;
 }
 
-.card:hover {
-  border-color: #62b5ff;
-  transform: translateY(-5px);
+.section-head p {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:8px;
+}
+
+.divider {
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  opacity:.35;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.about-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:30px;
+  border-radius:13px;
+}
+
+.about-box h3 {
+  color:var(--cyan);
+  margin-bottom:15px;
+}
+
+.about-box p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;.stat {
+  padding:23px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  color:var(--cyan);
+  font-size:27px;
+}
+
+.stat span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* SCIENTISTS */
+
+.scientists-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+}
+
+.scientist {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.scientist:hover {
+  transform:translateY(-6px);
+  border-color:rgba(37,133,255,.6);
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.scientist img {
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  object-position:center 25%;
+  display:block;
+  background:var(--panel2);
+}
+
+.scientist-content {
+  padding:24px;
 }
 
 .number {
-  color: #62b5ff;
-  font-size: 12px;
-  letter-spacing: 2px;
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:3px;
+  direction:ltr;
+  text-align:right;
 }
 
-.card h3 {
-  font-size: 21px;
-  margin: 18px 0 10px;
+.scientist h3 {
+  font-size:22px;
+  margin:8px 0 2px;
 }
 
-.card p {
-  color: var(--muted);
-  font-size: 13px;
+.english-name {
+  direction:ltr;
+  text-align:right;
+  color:var(--blue);
+  font-size:13px;
 }
 
-.card a {
-  color: #62b5ff;
-  text-decoration: none;
-  font-size: 13px;
-  display: inline-block;
-  margin-top: 20px;
+.scientist p {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:13px;
 }
 
-.search-box {
-  width: 100%;
-  padding: 15px;
-  background: #10243a;
-  border: 1px solid #315472;
-  color: white;
-  outline: none;
-  font-family: inherit;
-  margin-bottom: 25px;
+.achievement {
+  margin-top:18px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
 }
 
-.search-box::placeholder { color: #9aafc5; }
-
-.feature {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-  gap: 35px;
-  align-items: center;
+.achievement h4 {
+  font-size:13px;
+  color:var(--cyan);
+  margin-bottom:7px;
 }
 
-.feature img {
-  width: 100%;
-  max-height: 430px;
-  object-fit: cover;
-  filter: grayscale(100%);
-  border: 1px solid #398bd6;
+.achievement ul {
+  padding-right:19px;
+  color:var(--muted);
+  font-size:12px;
 }
 
-.feature-text {
-  color: #b7c8da;
-  font-size: 14px;
-  line-height: 2.2;
+.achievement li {
+  margin:5px 0;
 }
 
-.feature h3 {
-  color: #62b5ff;
-  margin: 22px 0 10px;
+/* LIBRARY */
+
+.library {
+  background:linear-gradient(180deg,transparent,rgba(18,43,82,.2),transparent);
 }
+
+.library-tools {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.search-input {
+  flex:1;
+  min-width:200px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px 16px;
+  color:white;
+  outline:none;
+}
+
+.search-input:focus {
+  border-color:var(--blue);
+}
+
+.book-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.book {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.book:hover {
+  transform:translateY(-5px);
+  border-color:var(--blue);
+}
+
+.book img {
+  width:100%;
+  height:265px;
+  object-fit:contain;
+  background:#101b31;
+  padding:15px;
+}
+
+.book-content {
+  padding:17px;
+}
+
+.book h3 {
+  font-size:15px;
+  line-height:1.7;
+  margin-bottom:6px;
+}
+
+.book-author {
+  color:var(--cyan);
+  font-size:11px;
+}
+
+.book p {
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0;
+}
+
+.book-link {
+  display:inline-block;
+  color:var(--cyan);
+  font-size:12px;
+  border-bottom:1px solid var(--blue);
+}
+
+.no-result {
+  display:none;
+  color:var(--muted);
+  padding:25px 0;
+}
+
+/* QUOTE */
 
 .quote {
-  margin-top: 40px;
-  padding: 25px;
-  border-right: 3px solid #398bd6;
-  background: #10243a;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:55px 25px;
+  border-radius:14px;
 }
 
-.contact-form {
-  display: grid;
-  gap: 15px;
-  max-width: 650px;
+.quote p {
+  font-size:21px;
+  max-width:700px;
+  margin:auto;
 }
 
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 14px;
-  background: #10243a;
-  border: 1px solid #315472;
-  color: white;
-  font-family: inherit;
-  outline: none;
+.quote span {
+  color:var(--cyan);
+  display:block;
+  margin-top:15px;
+  font-size:13px;
 }
 
-.contact-form button {
+/* FOOTER */
+
+footer {
+  padding:35px 0;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer strong {
+  color:var(--cyan);
+}
+
+/* ENGLISH MODE */
+
+body.english {
+  direction:ltr;
+}
+
+body.english .hero h1 {
+  text-align:left;
+}
+
+body.english .hero p,
+body.english .section-head,
+body.english .scientist-content,
+body.english .book-content,
+body.english .about-box {
+  text-align:left;
+}
+
+body.english .number,
+body.english .english-name {
+  text-align:left;
+}
+
+body.english .achievement ul {
+  padding-right:0;
+  padding-left:19px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav-links {
+    gap:12px;
+  }
+
+  .nav-links a {
+    font-size:11px;
+  }
+
+  .book-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .nav {
+    flex-wrap:wrap;
+    padding:13px 0;
+  }
+
+  .logo {
+    font-size:22px;
+  }
+
+  .nav-links {
+    order:3;
+    width:100%;
+    justify-content:space-between;
+    gap:5px;
+  }
+
+  .nav-links a {
+    font-size:10px;
+  }
+
+  .hero {
+    min-height:490px;
+  }.hero-content {
+    padding:70px 0;
+  }
+
+  section {
+    padding:65px 0;
+  }
+
+  .about-grid,
+  .scientists-grid {
+    grid-template-columns:1fr;
+  }
+
+  .scientist img {
+    height:280px;
+  }
+
+  .book-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .book img {
+    height:200px;
+  }
+
+  .book-content {
+    padding:12px;
+  }
+
+  .book h3 {
+    font-size:13px;
+  }
+
+  .section-head h2 {
+    font-size:25px;
+  }
+
+  .quote p {
+    font-size:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">INNO<span>VA</span></a>
+
+    <nav class="nav-links">
+      <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+      <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+      <a href="#scientists" data-fa="دانشمندان" data-en="Scientists">دانشمندان</a>
+      <a href="#library" data-fa="کتابخانه" data-en="Library">کتابخانه</a>
+    </nav>
+
+    <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">EN</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-decoration"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow" data-fa="علم، خلاقیت و آینده" data-en="SCIENCE · CREATIVITY · FUTURE">
+        علم، خلاقیت و آینده
+      </div>
+
+      <h1>DISCOVER<br><span>INNOVA.</span></h1>
+
+      <p data-fa="اینجا جایی برای کشف ایده‌ها، شناخت ذهن‌های بزرگ و آشنایی با دستاوردهایی است که جهان امروز را ساخته‌اند."
+         data-en="A place to explore ideas, discover brilliant minds and learn about the achievements that shaped our world.">
+        اینجا جایی برای کشف ایده‌ها، شناخت ذهن‌های بزرگ و آشنایی با دستاوردهایی است که جهان امروز را ساخته‌اند.
+      </p>
+
+      <a href="#scientists" class="primary-btn"
+         data-fa="کشف دانشمندان"
+         data-en="Explore Scientists">کشف دانشمندان</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <small>01 / ABOUT INNOVA</small>
+      <h2 data-fa="درباره اینووا" data-en="About Innova">درباره اینووا</h2>
+      <p data-fa="نگاهی به دنیای دانش و نوآوری"
+         data-en="A closer look at knowledge and innovation">
+        نگاهی به دنیای دانش و نوآوری
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-box">
+        <h3 data-fa="ایده INNOVA" data-en="The INNOVA Concept">ایده INNOVA</h3>
+
+        <p data-fa="اینووا یک فضای علمی و آموزشی است که با هدف معرفی دانشمندان، بررسی تاریخ علم، شناخت فناوری و الهام گرفتن از ایده‌های بزرگ شکل گرفته است. ما باور داریم هر کشف بزرگ از یک سؤال کوچک آغاز می‌شود."
+           data-en="INNOVA is an educational space dedicated to scientists, the history of science, technology and inspiring ideas. Every great discovery begins with a small question.">
+          اینووا یک فضای علمی و آموزشی است که با هدف معرفی دانشمندان، بررسی تاریخ علم، شناخت فناوری و الهام گرفتن از ایده‌های بزرگ شکل گرفته است. ما باور داریم هر کشف بزرگ از یک سؤال کوچک آغاز می‌شود.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>04</strong>
+          <span data-fa="دانشمند معرفی‌شده" data-en="Featured Scientists">دانشمند معرفی‌شده</span>
+        </div>
+
+        <div class="stat">
+          <strong>04</strong>
+          <span data-fa="کتاب منتخب" data-en="Selected Books">کتاب منتخب</span>
+        </div>
+
+        <div class="stat">
+          <strong>SCI</strong>
+          <span data-fa="علم و پژوهش" data-en="Science & Research">علم و پژوهش</span>
+        </div>
+
+        <div class="stat">
+          <strong>IDEA</strong>
+          <span data-fa="خلاقیت و ایده" data-en="Creativity & Ideas">خلاقیت و ایده</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCIENTISTS --><section id="scientists">
+  <div class="container">
+    <div class="section-head">
+      <small>02 / GREAT MINDS</small>
+      <h2 data-fa="ذهن‌های بزرگ تاریخ" data-en="Great Minds in History">ذهن‌های بزرگ تاریخ</h2>
+      <p data-fa="چهار شخصیت تأثیرگذار در علم، فناوری و ریاضیات"
+         data-en="Four influential figures in science, technology and mathematics">
+        چهار شخصیت تأثیرگذار در علم، فناوری و ریاضیات
+      </p>
+    </div>
+
+    <div class="scientists-grid">
+
+      <!-- MARIE CURIE -->
+
+      <article class="scientist">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Marie_Curie.jpg"
+          alt="Marie Curie"
+          loading="lazy">
+
+        <div class="scientist-content">
+          <div class="number">01 / PHYSICS & CHEMISTRY</div>
+
+          <h3 data-fa="ماری کوری" data-en="Marie Curie">ماری کوری</h3>
+          <div class="english-name">MARIE CURIE</div>
+
+          <p data-fa="ماری کوری فیزیک‌دان و شیمی‌دان لهستانی-فرانسوی بود که تحقیقات مهمی در زمینه پرتوزایی انجام داد. او نخستین زنی بود که جایزه نوبل دریافت کرد و تنها فردی است که در دو رشته علمی متفاوت نوبل گرفته است."
+             data-en="Marie Curie was a Polish-French physicist and chemist whose research transformed the study of radioactivity. She was the first woman to win a Nobel Prize and the only person to win in two different scientific fields.">
+            ماری کوری فیزیک‌دان و شیمی‌دان لهستانی-فرانسوی بود که تحقیقات مهمی در زمینه پرتوزایی انجام داد. او نخستین زنی بود که جایزه نوبل دریافت کرد و تنها فردی است که در دو رشته علمی متفاوت نوبل گرفته است.
+          </p>
+
+          <div class="achievement">
+            <h4 data-fa="دستاوردهای مهم" data-en="Major Achievements">دستاوردهای مهم</h4>
+            <ul>
+              <li data-fa="کشف عناصر رادیوم و پولونیوم"
+                  data-en="Discovery of radium and polonium">کشف عناصر رادیوم و پولونیوم</li>
+              <li data-fa="دریافت دو جایزه نوبل در فیزیک و شیمی"
+                  data-en="Two Nobel Prizes in Physics and Chemistry">دریافت دو جایزه نوبل در فیزیک و شیمی</li>
+              <li data-fa="پیشرفت پژوهش درباره پرتوزایی"
+                  data-en="Pioneering research on radioactivity">پیشرفت پژوهش درباره پرتوزایی</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ADA LOVELACE -->
+
+      <article class="scientist">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg"
+          alt="Ada Lovelace"
+          loading="lazy">
+
+        <div class="scientist-content">
+          <div class="number">02 / COMPUTER SCIENCE</div>
+
+          <h3 data-fa="آدا لاولیس" data-en="Ada Lovelace">آدا لاولیس</h3>
+          <div class="english-name">ADA LOVELACE</div>
+
+          <p data-fa="آدا لاولیس ریاضی‌دان انگلیسی و از پیشگامان علوم کامپیوتر بود. او برای ماشین تحلیلی چارلز ببیج الگوریتمی نوشت که برای محاسبه اعداد برنولی طراحی شده بود و از آن به‌عنوان یکی از نخستین برنامه‌های کامپیوتری یاد می‌شود."
+             data-en="Ada Lovelace was an English mathematician and a pioneer of computing. She wrote an algorithm for Charles Babbage's Analytical Engine to calculate Bernoulli numbers, widely regarded as one of the earliest computer programs.">
+            آدا لاولیس ریاضی‌دان انگلیسی و از پیشگامان علوم کامپیوتر بود. او برای ماشین تحلیلی چارلز ببیج الگوریتمی نوشت که برای محاسبه اعداد برنولی طراحی شده بود و از آن به‌عنوان یکی از نخستین برنامه‌های کامپیوتری یاد می‌شود.
+          </p>
+
+          <div class="achievement">
+            <h4 data-fa="دستاوردهای مهم" data-en="Major Achievements">دستاوردهای مهم</h4>
+            <ul>
+              <li data-fa="نوشتن الگوریتم برای ماشین تحلیلی"
+                  data-en="Writing an algorithm for the Analytical Engine">نوشتن الگوریتم برای ماشین تحلیلی</li>
+}<li data-fa="از پیشگامان برنامه‌نویسی"
+                  data-en="A pioneer of programming">از پیشگامان برنامه‌نویسی</li>
+              <li data-fa="پیش‌بینی کاربردهای فراتر از محاسبات عددی"
+                  data-en="Recognizing computing beyond numerical calculations">پیش‌بینی کاربردهای فراتر از محاسبات عددی</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- GRACE HOPPER -->
+
+      <article class="scientist">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Grace_Hopper.jpg"
+          alt="Grace Hopper"
+          loading="lazy">
+
+        <div class="scientist-content">
+          <div class="number">03 / COMPUTER SCIENCE</div>
+
+          <h3 data-fa="گریس هاپر" data-en="Grace Hopper">گریس هاپر</h3>
+          <div class="english-name">GRACE HOPPER</div>
+
+          <p data-fa="گریس هاپر دانشمند علوم کامپیوتر و افسر نیروی دریایی آمریکا بود. او در توسعه کامپایلرها نقش مهمی داشت و از افرادی بود که به گسترش زبان‌های برنامه‌نویسی نزدیک‌تر به زبان انسان کمک کردند."
+             data-en="Grace Hopper was an American computer scientist and naval officer. She played a major role in developing compilers and helped make programming languages more accessible to humans.">
+            گریس هاپر دانشمند علوم کامپیوتر و افسر نیروی دریایی آمریکا بود. او در توسعه کامپایلرها نقش مهمی داشت و از افرادی بود که به گسترش زبان‌های برنامه‌نویسی نزدیک‌تر به زبان انسان کمک کردند.
+          </p>
+
+          <div class="achievement">
+            <h4 data-fa="دستاوردهای مهم" data-en="Major Achievements">دستاوردهای مهم</h4>
+            <ul>
+              <li data-fa="توسعه کامپایلرهای اولیه"
+                  data-en="Development of early compilers">توسعه کامپایلرهای اولیه</li>
+              <li data-fa="مشارکت در شکل‌گیری زبان COBOL"
+                  data-en="Contribution to COBOL">مشارکت در شکل‌گیری زبان COBOL</li>
+              <li data-fa="کمک به ساده‌تر شدن برنامه‌نویسی"
+                  data-en="Making programming more accessible">کمک به ساده‌تر شدن برنامه‌نویسی</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- KATHERINE JOHNSON -->
+
+      <article class="scientist">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Katherine_Johnson_at_NASA,_in_1966.png"
+          alt="Katherine Johnson"
+          loading="lazy">
+
+        <div class="scientist-content">
+          <div class="number">04 / MATHEMATICS & SPACE</div>
+
+          <h3 data-fa="کاترین جانسون" data-en="Katherine Johnson">کاترین جانسون</h3>
+          <div class="english-name">KATHERINE JOHNSON</div>
+
+          <p data-fa="کاترین جانسون ریاضی‌دان آمریکایی بود که محاسبات دقیق او به مأموریت‌های فضایی ناسا کمک کرد. او در محاسبه مسیر پرواز فضاپیماها نقش مهمی داشت و از چهره‌های تأثیرگذار تاریخ اکتشافات فضایی به شمار می‌رود."
+             data-en="Katherine Johnson was an American mathematician whose precise calculations supported NASA space missions. Her work on spacecraft trajectories made her an important figure in the history of space exploration.">
+            کاترین جانسون ریاضی‌دان آمریکایی بود که محاسبات دقیق او به مأموریت‌های فضایی ناسا کمک کرد. او در محاسبه مسیر پرواز فضاپیماها نقش مهمی داشت و از چهره‌های تأثیرگذار تاریخ اکتشافات فضایی به شمار می‌رود.
+          </p>
+
+          <div class="achievement">
+            <h4 data-fa="دستاوردهای مهم" data-en="Major Achievements">دستاوردهای مهم</h4>
+            <ul>
+              <li data-fa="محاسبه مسیر مأموریت‌های فضایی"
+                  data-en="Calculating spaceflight trajectories">محاسبه مسیر مأموریت‌های فضایی</li>
+              <li data-fa="همکاری در پروژه مرکوری و آپولو"
+                  data-en="Contributions to Mercury and Apollo">همکاری در پروژه مرکوری و آپولو</li>
+              <li data-fa="دریافت مدال آزادی ریاست‌جمهوری"
+                  data-en="Presidential Medal of Freedom">دریافت مدال آزادی ریاست‌جمهوری</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LIBRARY --><section class="library" id="library">
+  <div class="container">
+
+    <div class="section-head">
+      <small>03 / INNOVA LIBRARY</small>
+      <h2 data-fa="کتابخانه اینووا" data-en="INNOVA Library">کتابخانه اینووا</h2>
+      <p data-fa="کتاب‌هایی برای شناخت عمیق‌تر علم، زندگی و دستاوردهای ذهن‌های بزرگ"
+         data-en="Books to explore the lives and achievements of great minds">
+        کتاب‌هایی برای شناخت عمیق‌تر علم، زندگی و دستاوردهای ذهن‌های بزرگ
+      </p>
+    </div>
+
+    <div class="library-tools">
+      <input
+        class="search-input"
+        id="bookSearch"
+        type="search"
+        placeholder="جست‌وجوی نام کتاب یا نویسنده..."
+        data-placeholder-fa="جست‌وجوی نام کتاب یا نویسنده..."
+        data-placeholder-en="Search books or authors..."
+        oninput="searchBooks()">
+    </div>
+
+    <div class="book-grid" id="bookGrid">
+
+      <!-- BOOK 1 -->
+
+      <article class="book" data-search="ada algorithm james essinger آدا لاولیس">
+        <img
+          src="https://covers.openlibrary.org/b/isbn/9781612194080-L.jpg"
+          alt="Ada's Algorithm book cover"
+          loading="lazy">
+
+        <div class="book-content">
+          <h3>Ada's Algorithm</h3>
+          <div class="book-author">James Essinger</div>
+
+          <p data-fa="این کتاب داستان زندگی آدا لاولیس و نقش او در شکل‌گیری ایده برنامه‌نویسی کامپیوتر را روایت می‌کند."
+             data-en="A biography exploring Ada Lovelace's life and her contribution to the origins of computer programming.">
+            این کتاب داستان زندگی آدا لاولیس و نقش او در شکل‌گیری ایده برنامه‌نویسی کامپیوتر را روایت می‌کند.
+          </p>
+
+          <a class="book-link"
+             href="https://openlibrary.org/books/OL27168176M/Ada%27s_algorithm"
+             target="_blank" rel="noopener noreferrer"
+             data-fa="اطلاعات بیشتر"
+             data-en="Book details">اطلاعات بیشتر</a>
+        </div>
+      </article>
+
+      <!-- BOOK 2 -->
+
+      <article class="book" data-search="grace hopper kurt beyer گریس هاپر">
+        <img
+          src="https://covers.openlibrary.org/b/isbn/9780262526748-L.jpg"
+          alt="Grace Hopper book cover"
+          loading="lazy">
+
+        <div class="book-content">
+          <h3>Grace Hopper and the Invention of the Information Age</h3>
+          <div class="book-author">Kurt W. Beyer</div>
+
+          <p data-fa="کتابی درباره زندگی گریس هاپر، پیشرفت فناوری کامپیوتر و نقش او در توسعه زبان‌های برنامه‌نویسی."
+             data-en="A biography about Grace Hopper and her role in the development of computing and programming languages.">
+            کتابی درباره زندگی گریس هاپر، پیشرفت فناوری کامپیوتر و نقش او در توسعه زبان‌های برنامه‌نویسی.
+          </p>
+
+          <a class="book-link"
+             href="https://openlibrary.org/search?q=Grace+Hopper+and+the+Invention+of+the+Information+Age"
+             target="_blank" rel="noopener noreferrer"
+             data-fa="اطلاعات بیشتر"
+             data-en="Book details">اطلاعات بیشتر</a>
+        </div>
+      </article>
+
+      <!-- BOOK 3 -->
+
+      <article class="book" data-search="reaching for the moon katherine johnson کاترین جانسون">
+        <img
+          src="https://covers.openlibrary.org/b/isbn/9781534440852-L.jpg"
+          alt="Reaching for the Moon book cover"
+          loading="lazy">
+
+        <div class="book-content">
+          <h3>Reaching for the Moon</h3>
+          <div class="book-author">Katherine Johnson</div>
+
+          <p data-fa="زندگی‌نامه خودنوشت کاترین جانسون درباره زندگی، ریاضیات و تجربه‌های او در ناسا."
+             data-en="Katherine Johnson's autobiography about her life, mathematics and work at NASA.">
+            زندگی‌نامه خودنوشت کاترین جانسون درباره زندگی، ریاضیات و تجربه‌های او در ناسا.
+          </p>
+
+          <a class="book-link"
+             href="https://openlibrary.org/books/OL34102355M/Reaching_for_the_Moon"
+             target="_blank" rel="noopener noreferrer"
+             data-fa="اطلاعات بیشتر"
+             data-en="Book details">اطلاعات بیشتر</a>
+        </div>
+      </article>
+
+      <!-- BOOK 4 --><p class="feature-text">
+        او در سال ۱۸۶۷ در ورشو متولد شد.
+        سپس برای ادامه تحصیل به پاریس رفت و در دانشگاه سوربن
+        به تحصیل فیزیک و ریاضیات پرداخت.
+        همکاری علمی او با پیر کوری به کشف دو عنصر
+        پولونیوم و رادیوم انجامید.
+      </p>
+
+      <h3>دستاوردهای مهم</h3><ul class="feature-text" style="padding-right:20px;">
+        <li>کشف عنصر پولونیوم</li>
+        <li>کشف عنصر رادیوم</li>
+        <li>جایزه نوبل فیزیک در سال ۱۹۰۳</li>
+        <li>جایزه نوبل شیمی در سال ۱۹۱۱</li>
+        <li>نخستین زنی که جایزه نوبل دریافت کرد</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="quote">
+    <h3>میراث علمی ماری کوری</h3>
+    <p class="feature-text">
+      پژوهش‌های ماری کوری تأثیر عمیقی بر فیزیک و شیمی گذاشتند.
+      تلاش‌های او در گسترش دانش پرتوزایی، راه را برای تحقیقات
+      و کاربردهای علمی بعدی هموار کرد.
+    </p>
+  </div>
+</section>
+
+<section id="magazine">
+  <div class="section-title">مجله INNOVA</div>
+  <p class="section-desc">EXPLORE • LEARN • DISCOVER</p>
+
+  <input
+    type="text"
+    class="search-box"
+    id="search"
+    placeholder="جست‌وجو در مطالب..."
+    oninput="searchCards()"
+  >
+
+  <div class="grid" id="libraryGrid">
+
+    <article class="card">
+      <div class="number">01 / SCIENCE</div>
+      <h3>تاریخچه کشف رادیوم</h3>
+      <p>آشنایی با یکی از کشفیات مهم تاریخ شیمی و پژوهش‌های ماری کوری.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / SPACE</div>
+      <h3>زنان در اکتشافات فضایی</h3>
+      <p>نگاهی به نقش زنان دانشمند در پیشرفت علوم فضایی.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / TECHNOLOGY</div>
+      <h3>تاریخچه برنامه‌نویسی</h3>
+      <p>از نخستین الگوریتم‌ها تا زبان‌های برنامه‌نویسی امروزی.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">04 / KNOWLEDGE</div>
+      <h3>دنیای فیزیک</h3>
+      <p>نگاهی ساده به مفاهیم و اکتشافات مهم فیزیک.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="contact">
+  <div class="section-title">ارتباط با INNOVA</div>
+  <p class="section-desc">LET'S CONNECT</p>
+
+  <p class="about-text" style="margin-bottom:25px;">
+    پیشنهادها و نظرات خود را برای ما بنویسید.
+  </p>
+
+  <form class="contact-form" onsubmit="sendMessage(event)">
+    <input type="text" placeholder="نام شما" required>
+    <input type="email" placeholder="ایمیل شما" required>
+    <textarea rows="5" placeholder="پیام شما..." required></textarea>
+    <button type="submit">ارسال پیام</button>
+  </form>
+
+  <p id="messageStatus" style="color:#62b5ff;margin-top:15px;"></p>
+</section>
+
+</main>
+
+<footer>
+  INNOVA © 2026 — BEYOND IMAGINATION
+</footer>
+
+<script>
+let english = false;
+
+function changeLang() {
+  english = !english;
+
+  document.documentElement.lang = english ? "en" : "fa";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+
+  document.querySelectorAll("[data-fa]").forEach(item => {
+    item.textContent = english ? item.dataset.en : item.dataset.fa;
+  });
+
+  document.querySelector(".hero h1").innerHTML = english
+    ? 'Beyond <span>Imagination.</span><br>Beyond Limits.'
+    : 'فراتر از <span>تصور.</span><br>فراتر از محدودیت.';
+
+  document.querySelector(".hero p").textContent = english
+    ? 'A space to discover ideas, creative minds and the future of science.'
+    : 'جایی برای کشف ایده‌ها، شناخت ذهن‌های خلاق و قدم گذاشتن به دنیای علم و نوآوری.';
+
+  document.querySelector(".main-btn").textContent = english
+    ? 'Explore INNOVA →'
+    : 'کشف اینووا ←';
+
+  document.querySelector("#search").placeholder = english
+    ? "Search articles..."
+    : "جست‌وجو در مطالب...";
+}
+
+function searchCards() {
+  let query = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll("#libraryGrid .card").forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(query)
+      ? "block" : "none";
+  });
+}
+
+function sendMessage(event) {
+  event.preventDefault();
+
+  document.getElementById("messageStatus").textContent =
+    "فرم آماده است؛ برای ارسال واقعی باید سرویس فرم متصل شود.";
+
+  event.target.reset();
+}
+</script>.contact-form button {
   background: #1766a8;
   border: none;
   padding: 13px;
@@ -399,151 +1233,433 @@ section { padding: 90px 9%; }
         و با کشف عناصر جدید، مسیر تازه‌ای در علم شیمی و فیزیک گشود.
       </p>
 
-      <h3>زندگی و مسیر علمی</h3>
+      <h3>زندگی و مسیر علمی</h3>.contact-form button {
+  background: #1766a8;
+  border: none;
+  padding: 13px;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;footer {
+  padding: 35px 9%;
+  border-top: 1px solid #1b3853;
+  color: #8299b1;
+  text-align: center;
+  font-size: 12px;
+}
 
-      <p class="feature-text">
-        او در سال ۱۸۶۷ در ورشو متولد شد.
-        سپس برای ادامه تحصیل به پاریس رفت و در دانشگاه سوربن
-        به تحصیل فیزیک و ریاضیات پرداخت.
-        همکاری علمی او با پیر کوری به کشف دو عنصر
-        پولونیوم و رادیوم انجامید.
-      </p>
+@media(max-width:700px) {
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-      <h3>دستاوردهای مهم</h3><ul class="feature-text" style="padding-right:20px;">
-        <li>کشف عنصر پولونیوم</li>
-        <li>کشف عنصر رادیوم</li>
-        <li>جایزه نوبل فیزیک در سال ۱۹۰۳</li>
-        <li>جایزه نوبل شیمی در سال ۱۹۱۱</li>
-        <li>نخستین زنی که جایزه نوبل دریافت کرد</li>
-      </ul>
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  nav a { font-size: 11px; }
+
+  .hero {
+    min-height: 500px;
+    padding: 90px 7%;
+  }
+
+  section { padding: 65px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">INNO<span>VA.</span></div>
+
+  <nav>
+    <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+    <a href="#women" data-fa="پیشگامان" data-en="Pioneers">پیشگامان</a>
+    <a href="#marie" data-fa="ماری کوری" data-en="Marie Curie">ماری کوری</a>
+    <a href="#magazine" data-fa="مجله" data-en="Magazine">مجله</a>
+    <a href="#contact" data-fa="ارتباط" data-en="Contact">ارتباط</a>
+  </nav>
+
+  <button class="lang" onclick="changeLang()">EN / FA</button>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">INNOVATION • SCIENCE • FUTURE</div>
+
+    <h1>
+      فراتر از <span>تصور.</span><br>
+      فراتر از محدودیت.
+    </h1>
+
+    <p>
+      جایی برای کشف ایده‌ها، شناخت ذهن‌های خلاق
+      و قدم گذاشتن به دنیای علم و نوآوری.
+    </p>
+
+    <a href="#about" class="main-btn">کشف اینووا ←</a>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="section-title">درباره INNOVA</div>
+  <p class="section-desc">A NEW PERSPECTIVE ON INNOVATION</p>
+
+  <p class="about-text">
+    اینووا فضایی برای شناخت دنیای علم، فناوری و خلاقیت است.
+    ما باور داریم هر ایده‌ای می‌تواند نقطه شروع یک تغییر بزرگ باشد.
+    هدف ما الهام‌بخشی، یادگیری و معرفی افرادی است که مرزهای
+    دانش را گسترش داده‌اند.
+  </p>
+</section>
+
+<section id="women">
+  <div class="section-title">زنان پیشگام علم</div>
+  <p class="section-desc">WOMEN WHO CHANGED THE WORLD</p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="number">01 / COMPUTER SCIENCE</div>
+      <h3>آدا لاولیس</h3>
+      <p>از پیشگامان اندیشه برنامه‌نویسی رایانه و محاسبات.</p>
+      <a href="#magazine">بیشتر بدانید ←</a>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / MATHEMATICS</div>
+      <h3>کاترین جانسون</h3>
+      <p>ریاضی‌دان برجسته‌ای که در مأموریت‌های فضایی ناسا نقش داشت.</p>
+      <a href="#magazine">بیشتر بدانید ←</a>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / COMPUTER SCIENCE</div>
+      <h3>گریس هاپر</h3>
+      <p>از پیشگامان زبان‌های برنامه‌نویسی و توسعه کامپایلرها.</p>
+      <a href="#magazine">بیشتر بدانید ←</a>
+    </article>
+
+    <article class="card">
+      <div class="number">04 / CHEMISTRY</div>
+      <h3>ماری کوری</h3>
+      <p>دانشمندی برجسته و پیشگام در پژوهش‌های پرتوزایی.</p>
+      <a href="#marie">مشاهده پرونده ←</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="marie">
+  <div class="section-title">پرونده ویژه</div>
+  <p class="section-desc">MARIE CURIE — A LEGACY OF SCIENCE</p>
+
+  <div class="feature">
+
+    <div>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Marie_Curie_c1920.jpg"
+        alt="Marie Curie"
+      >
+      <p class="number">MARIE SKŁODOWSKA CURIE · 1867–1934</p>
     </div>
 
-  </div>
+    <div>
+      <h2 style="font-size:35px;margin-bottom:15px;">
+        ماری <span style="color:#62b5ff;">کوری</span>
+      </h2>
 
-  <div class="quote">
-    <h3>میراث علمی ماری کوری</h3>
-    <p class="feature-text">
-      پژوهش‌های ماری کوری تأثیر عمیقی بر فیزیک و شیمی گذاشتند.
-      تلاش‌های او در گسترش دانش پرتوزایی، راه را برای تحقیقات
-      و کاربردهای علمی بعدی هموار کرد.
+      <p class="feature-text">
+        ماری کوری، دانشمند برجسته لهستانی-فرانسوی،
+        یکی از تأثیرگذارترین چهره‌های تاریخ علم است.
+        او زندگی خود را وقف پژوهش درباره پدیده پرتوزایی کرد
+        و با کشف عناصر جدید، مسیر تازه‌ای در علم شیمی و فیزیک گشود.
+      </p>
+
+      <h3>زندگی و مسیر علمی</h3>.contact-form button {
+  background: #1766a8;
+  border: none;
+  padding: 13px;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;footer {
+  padding: 35px 9%;
+  border-top: 1px solid #1b3853;
+  color: #8299b1;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  nav a { font-size: 11px; }
+
+  .hero {
+    min-height: 500px;
+    padding: 90px 7%;
+  }
+
+  section { padding: 65px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">INNO<span>VA.</span></div>
+
+  <nav>
+    <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+    <a href="#women" data-fa="پیشگامان" data-en="Pioneers">پیشگامان</a>
+    <a href="#marie" data-fa="ماری کوری" data-en="Marie Curie">ماری کوری</a>
+    <a href="#magazine" data-fa="مجله" data-en="Magazine">مجله</a>
+    <a href="#contact" data-fa="ارتباط" data-en="Contact">ارتباط</a>
+  </nav>
+
+  <button class="lang" onclick="changeLang()">EN / FA</button>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">INNOVATION • SCIENCE • FUTURE</div>
+
+    <h1>
+      فراتر از <span>تصور.</span><br>
+      فراتر از محدودیت.
+    </h1>
+
+    <p>
+      جایی برای کشف ایده‌ها، شناخت ذهن‌های خلاق
+      و قدم گذاشتن به دنیای علم و نوآوری.
     </p>
+
+    <a href="#about" class="main-btn">کشف اینووا ←</a>
   </div>
-</section>
+</div>
 
-<section id="magazine">
-  <div class="section-title">مجله INNOVA</div>
-  <p class="section-desc">EXPLORE • LEARN • DISCOVER</p>
+<section class="about" id="about">
+  <div class="section-title">درباره INNOVA</div>
+  <p class="section-desc">A NEW PERSPECTIVE ON INNOVATION</p>
 
-  <input
-    type="text"
-    class="search-box"
-    id="search"
-    placeholder="جست‌وجو در مطالب..."
-    oninput="searchCards()"
-  >
-
-  <div class="grid" id="libraryGrid">
-
-    <article class="card">
-      <div class="number">01 / SCIENCE</div>
-      <h3>تاریخچه کشف رادیوم</h3>
-      <p>آشنایی با یکی از کشفیات مهم تاریخ شیمی و پژوهش‌های ماری کوری.</p>
-    </article>
-
-    <article class="card">
-      <div class="number">02 / SPACE</div>
-      <h3>زنان در اکتشافات فضایی</h3>
-      <p>نگاهی به نقش زنان دانشمند در پیشرفت علوم فضایی.</p>
-    </article>
-
-    <article class="card">
-      <div class="number">03 / TECHNOLOGY</div>
-      <h3>تاریخچه برنامه‌نویسی</h3>
-      <p>از نخستین الگوریتم‌ها تا زبان‌های برنامه‌نویسی امروزی.</p>
-    </article>
-
-    <article class="card">
-      <div class="number">04 / KNOWLEDGE</div>
-      <h3>دنیای فیزیک</h3>
-      <p>نگاهی ساده به مفاهیم و اکتشافات مهم فیزیک.</p>
-    </article>
-
-  </div>
-</section>
-
-<section class="about" id="contact">
-  <div class="section-title">ارتباط با INNOVA</div>
-  <p class="section-desc">LET'S CONNECT</p>
-
-  <p class="about-text" style="margin-bottom:25px;">
-    پیشنهادها و نظرات خود را برای ما بنویسید.
+  <p class="about-text">
+    اینووا فضایی برای شناخت دنیای علم، فناوری و خلاقیت است.
+    ما باور داریم هر ایده‌ای می‌تواند نقطه شروع یک تغییر بزرگ باشد.
+    هدف ما الهام‌بخشی، یادگیری و معرفی افرادی است که مرزهای
+    دانش را گسترش داده‌اند.
   </p>
+</section>
 
-  <form class="contact-form" onsubmit="sendMessage(event)">
-    <input type="text" placeholder="نام شما" required>
-    <input type="email" placeholder="ایمیل شما" required>
-    <textarea rows="5" placeholder="پیام شما..." required></textarea>
-    <button type="submit">ارسال پیام</button>
-  </form>
+<section id="women">
+  <div class="section-title">زنان پیشگام علم</div>
+  <p class="section-desc">WOMEN WHO CHANGED THE WORLD</p>
 
-  <p id="messageStatus" style="color:#62b5ff;margin-top:15px;"></p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="number">01 / COMPUTER SCIENCE</div>
+      <h3>آدا لاولیس</h3>
+      <p>از پیشگامان اندیشه برنامه‌نویسی رایانه و محاسبات.</p>
+      <a href="#magazine">بیشتر بدانید ←</a>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / MATHEMATICS</div>
+      <h3>کاترین جانسون</h3>
+      <p>ریاضی‌دان برجسته‌ای که در مأموریت‌های فضایی ناسا نقش داشت.</p>
+      <a href="#magazine">بیشتر بدانید ←</a>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / COMPUTER SCIENCE</div>
+      <h3>گریس هاپر</h3>
+      <p>از پیشگامان زبان‌های برنامه‌نویسی و توسعه کامپایلرها.</p>
+      <a href="#magazine">بیشتر بدانید ←</a>
+    </article>
+
+    <article class="card">
+      <div class="number">04 / CHEMISTRY</div>
+      <h3>ماری کوری</h3>
+      <p>دانشمندی برجسته و پیشگام در پژوهش‌های پرتوزایی.</p>
+      <a href="#marie">مشاهده پرونده ←</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="marie">
+  <div class="section-title">پرونده ویژه</div>
+  <p class="section-desc">MARIE CURIE — A LEGACY OF SCIENCE</p>
+
+  <div class="feature">
+
+    <div>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Marie_Curie_c1920.jpg"
+        alt="Marie Curie"
+      >
+      <p class="number">MARIE SKŁODOWSKA CURIE · 1867–1934</p>
+    </div>
+
+    <div>
+      <h2 style="font-size:35px;margin-bottom:15px;">
+        ماری <span style="color:#62b5ff;">کوری</span>
+      </h2>
+
+      <p class="feature-text">
+        ماری کوری، دانشمند برجسته لهستانی-فرانسوی،
+        یکی از تأثیرگذارترین چهره‌های تاریخ علم است.
+        او زندگی خود را وقف پژوهش درباره پدیده پرتوزایی کرد
+        و با کشف عناصر جدید، مسیر تازه‌ای در علم شیمی و فیزیک گشود.
+      </p>
+      <h3>زندگی و مسیر علمی</h3><article class="book" data-search="madame curie eve curie ماری کوری">
+        <img
+          src="https://covers.openlibrary.org/b/isbn/9780306810381-L.jpg"
+          alt="Madame Curie book cover"
+          loading="lazy">
+
+        <div class="book-content">
+          <h3>Madame Curie</h3>
+          <div class="book-author">Ève Curie</div>
+
+          <p data-fa="زندگی‌نامه ماری کوری که توسط دخترش، ایو کوری، نوشته شده و زندگی علمی و شخصی او را روایت می‌کند."
+             data-en="A biography of Marie Curie written by her daughter, Ève Curie, exploring her scientific and personal life.">
+            زندگی‌نامه ماری کوری که توسط دخترش، ایو کوری، نوشته شده و زندگی علمی و شخصی او را روایت می‌کند.
+          </p>
+
+          <a class="book-link"
+             href="https://openlibrary.org/search?q=Madame+Curie+Eve+Curie"
+             target="_blank" rel="noopener noreferrer"
+             data-fa="اطلاعات بیشتر"
+             data-en="Book details">اطلاعات بیشتر</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="no-result" id="noResult"
+       data-fa="کتابی با این مشخصات پیدا نشد."
+       data-en="No matching books found.">
+      کتابی با این مشخصات پیدا نشد.
+    </p>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUOTE -->
+
+<section>
+  <div class="container">
+    <div class="quote">
+      <p data-fa="آینده متعلق به کسانی است که از پرسیدن سؤال‌های تازه نمی‌ترسند."
+         data-en="The future belongs to those who are not afraid to ask new questions.">
+        آینده متعلق به کسانی است که از پرسیدن سؤال‌های تازه نمی‌ترسند.
+      </p>
+      <span>INNOVA — THINK BEYOND</span>
+    </div>
+  </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  INNOVA © 2026 — BEYOND IMAGINATION
+  <div class="container">
+    <strong>INNOVA</strong>
+    <p data-fa="علم امروز، ایده‌های فردا."
+       data-en="Today's science, tomorrow's ideas.">
+      علم امروز، ایده‌های فردا.
+    </p>
+    <p>© 2026 INNOVA. All rights reserved.</p>
+  </div>
 </footer>
 
 <script>
-let english = false;
 
-function changeLang() {
-  english = !english;
+// LANGUAGE SWITCH
 
-  document.documentElement.lang = english ? "en" : "fa";
-  document.documentElement.dir = english ? "ltr" : "rtl";
+let currentLanguage = "fa";
 
-  document.querySelectorAll("[data-fa]").forEach(item => {
-    item.textContent = english ? item.dataset.en : item.dataset.fa;
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "fa" ? "en" : "fa";
+
+  const isEnglish = currentLanguage === "en";
+
+  document.body.classList.toggle("english", isEnglish);
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+
+  document.getElementById("langBtn").textContent =
+    isEnglish ? "FA" : "EN";
+
+  document.querySelectorAll("[data-fa]").forEach(element => {
+    element.textContent = element.getAttribute(
+      isEnglish ? "data-en" : "data-fa"
+    );
   });
 
-  document.querySelector(".hero h1").innerHTML = english
-    ? 'Beyond <span>Imagination.</span><br>Beyond Limits.'
-    : 'فراتر از <span>تصور.</span><br>فراتر از محدودیت.';
-
-  document.querySelector(".hero p").textContent = english
-    ? 'A space to discover ideas, creative minds and the future of science.'
-    : 'جایی برای کشف ایده‌ها، شناخت ذهن‌های خلاق و قدم گذاشتن به دنیای علم و نوآوری.';
-
-  document.querySelector(".main-btn").textContent = english
-    ? 'Explore INNOVA →'
-    : 'کشف اینووا ←';
-
-  document.querySelector("#search").placeholder = english
-    ? "Search articles..."
-    : "جست‌وجو در مطالب...";
-}
-
-function searchCards() {
-  let query = document.getElementById("search").value.toLowerCase();
-
-  document.querySelectorAll("#libraryGrid .card").forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(query)
-      ? "block" : "none";
+  document.querySelectorAll("[data-placeholder-fa]").forEach(element => {
+    element.placeholder = element.getAttribute(
+      isEnglish ? "data-placeholder-en" : "data-placeholder-fa"
+    );
   });
 }
 
-function sendMessage(event) {
-  event.preventDefault();
+// LIBRARY SEARCH
 
-  document.getElementById("messageStatus").textContent =
-    "فرم آماده است؛ برای ارسال واقعی باید سرویس فرم متصل شود.";
+function searchBooks() {
+  const input = document.getElementById("bookSearch")
+    .value.toLowerCase().trim();
 
-  event.target.reset();
+  const books = document.querySelectorAll(".book");
+  let visibleCount = 0;
+
+  books.forEach(book => {
+    const content = (
+      book.innerText + " " + book.dataset.search
+    ).toLowerCase();
+
+    const matched = content.includes(input);
+
+    book.style.display = matched ? "" : "none";
+
+    if (matched) visibleCount++;
+  });
+
+  document.getElementById("noResult").style.display =
+    visibleCount === 0 ? "block" : "none";
 }
+
 </script>
 
 </body>
 </html>
-}
